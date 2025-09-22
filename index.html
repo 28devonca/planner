@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>High School Academic Planner</title>
+    <title>Piedmont High School - Planner</title>
+    <link rel="icon" href="icon.png" type="image/png">
     <style>
         * {
             margin: 0;
@@ -13,7 +14,7 @@
         
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #7c3aed;
             color: #333;
             min-height: 100vh;
             padding: 15px;
@@ -24,10 +25,9 @@
             max-width: 1400px;
             margin: 0 auto;
             background: rgba(255, 255, 255, 0.98);
-            border-radius: 20px;
+            border-radius: 8px;
             padding: 25px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
         }
         
         h1 {
@@ -42,9 +42,9 @@
             display: flex;
             margin-bottom: 25px;
             background: #f8fafc;
-            border-radius: 12px;
-            padding: 6px;
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.06);
+            border-radius: 4px;
+            padding: 4px;
+            border: 1px solid #e2e8f0;
         }
         
         .tab-btn {
@@ -53,7 +53,7 @@
             border: none;
             background: transparent;
             cursor: pointer;
-            border-radius: 8px;
+            border-radius: 2px;
             font-weight: 600;
             transition: all 0.2s ease;
             color: #64748b;
@@ -61,26 +61,19 @@
         }
         
         .tab-btn.active {
-            background: linear-gradient(135deg, #667eea, #764ba2);
+            background: #7c3aed;
             color: white;
-            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+            box-shadow: 0 2px 4px rgba(124, 58, 237, 0.3);
         }
         
         .tab-content {
             display: none;
-            animation: fadeIn 0.3s ease-in-out;
         }
         
         .tab-content.active {
             display: block;
         }
         
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        /* Schedule Styles */
         .schedule-container {
             display: flex;
             gap: 12px;
@@ -92,9 +85,9 @@
             min-width: 260px;
             flex: 1;
             background: #f8fafc;
-            border-radius: 12px;
+            border-radius: 4px;
             padding: 16px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            border: 1px solid #e2e8f0;
         }
         
         .day-header {
@@ -109,15 +102,15 @@
         
         .period-item {
             margin: 8px 0;
-            border-radius: 8px;
+            border-radius: 4px;
             overflow: hidden;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.1);
             transition: all 0.2s ease;
         }
         
         .period-item:hover {
             transform: translateY(-1px);
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
         }
         
         .period-header {
@@ -131,9 +124,9 @@
         }
         
         .period-time {
-            background: rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.2);
             padding: 4px 8px;
-            border-radius: 4px;
+            border-radius: 2px;
             font-size: 11px;
             font-weight: 600;
             margin-left: auto;
@@ -145,6 +138,15 @@
             color: #374151;
             font-size: 13px;
             font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .room-number {
+            font-size: 11px;
+            color: #6b7280;
+            font-weight: 600;
         }
         
         .break-item {
@@ -152,38 +154,43 @@
             color: white;
             padding: 8px 12px;
             margin: 6px 0;
-            border-radius: 8px;
+            border-radius: 4px;
             font-size: 12px;
             font-weight: 600;
             text-align: center;
             opacity: 0.8;
         }
         
-        /* Period Colors */
-        .period-1 { background: linear-gradient(135deg, #f97316, #ea580c); }
-        .period-2 { background: linear-gradient(135deg, #7c3aed, #5b21b6); }
-        .period-3 { background: linear-gradient(135deg, #0891b2, #0e7490); }
-        .period-4 { background: linear-gradient(135deg, #be185d, #9f1239); }
-        .period-5 { background: linear-gradient(135deg, #65a30d, #4d7c0f); }
-        .period-6 { background: linear-gradient(135deg, #d97706, #b45309); }
-        .period-7 { background: linear-gradient(135deg, #7c3aed, #5b21b6); }
+        .period-1 { background: #f97316; }
+        .period-2 { background: #7c3aed; }
+        .period-3 { background: #0891b2; }
+        .period-4 { background: #be185d; }
+        .period-5 { background: #65a30d; }
+        .period-6 { background: #d97706; }
+        .period-7 { background: #7c3aed; }
         
-        /* Homework Styles */
         .homework-section {
             margin-top: 20px;
         }
         
-        .homework-form {
+        .homework-form, .schedule-form {
             background: #f8fafc;
             padding: 20px;
-            border-radius: 12px;
+            border-radius: 4px;
             margin-bottom: 20px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            border: 1px solid #e2e8f0;
         }
         
         .form-grid {
             display: grid;
             grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
             gap: 15px;
             margin-bottom: 15px;
         }
@@ -203,7 +210,7 @@
         input, select, textarea {
             padding: 12px;
             border: 2px solid #e5e7eb;
-            border-radius: 8px;
+            border-radius: 4px;
             font-size: 14px;
             transition: all 0.2s ease;
             background: white;
@@ -211,26 +218,25 @@
         
         input:focus, select:focus, textarea:focus {
             outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.1);
         }
         
         button {
-            background: linear-gradient(135deg, #667eea, #764ba2);
+            background: #7c3aed;
             color: white;
             border: none;
             padding: 12px 20px;
-            border-radius: 8px;
+            border-radius: 4px;
             cursor: pointer;
             font-size: 14px;
             font-weight: 600;
             transition: all 0.2s ease;
-            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
         }
         
         button:hover {
+            background: #6d28d9;
             transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
         }
         
         .homework-list {
@@ -243,15 +249,15 @@
             align-items: center;
             background: white;
             padding: 16px;
-            border-radius: 12px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-            border-left: 4px solid #667eea;
+            border-radius: 4px;
+            border: 1px solid #e5e7eb;
+            border-left: 4px solid #7c3aed;
             transition: all 0.2s ease;
         }
         
         .homework-item:hover {
             transform: translateX(4px);
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
         }
         
         .homework-item.completed {
@@ -262,8 +268,7 @@
         
         .homework-item.urgent {
             border-left-color: #ef4444;
-            background: linear-gradient(135deg, #fef2f2, #fee2e2);
-            box-shadow: 0 4px 16px rgba(239, 68, 68, 0.1);
+            background: #fef2f2;
         }
         
         .homework-checkbox {
@@ -293,24 +298,21 @@
             padding: 6px 10px;
             font-size: 12px;
             margin-left: 10px;
-            border-radius: 6px;
+            border-radius: 4px;
         }
         
-        /* Priority colors */
         .priority-high { border-left-color: #ef4444 !important; }
         .priority-medium { border-left-color: #f59e0b !important; }
         .priority-low { border-left-color: #10b981 !important; }
         
-        /* Notification styles */
         .notification-card {
             background: #f8fafc;
             padding: 20px;
-            border-radius: 12px;
+            border-radius: 4px;
             margin-bottom: 20px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            border: 1px solid #e2e8f0;
         }
         
-        /* Stats styles */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -318,12 +320,12 @@
         }
         
         .stat-card {
-            background: linear-gradient(135deg, #667eea, #764ba2);
+            background: #7c3aed;
             color: white;
             padding: 24px;
-            border-radius: 12px;
+            border-radius: 4px;
             text-align: center;
-            box-shadow: 0 4px 16px rgba(102, 126, 234, 0.3);
+            border: 1px solid rgba(124, 58, 237, 0.3);
         }
         
         .stat-number {
@@ -338,7 +340,6 @@
             font-weight: 500;
         }
         
-        /* Mobile responsive */
         @media (max-width: 768px) {
             .schedule-container {
                 flex-direction: column;
@@ -348,7 +349,7 @@
                 min-width: auto;
             }
             
-            .form-grid {
+            .form-grid, .schedule-grid {
                 grid-template-columns: 1fr;
             }
         }
@@ -356,23 +357,56 @@
 </head>
 <body>
     <div class="container">
-        <h1>📚 My High School Planner</h1>
+        <h1>Piedmont High School - Planner</h1>
         
         <div class="tabs">
-            <button class="tab-btn active" onclick="showTab('schedule')">📅 Schedule</button>
-            <button class="tab-btn" onclick="showTab('homework')">📝 Homework</button>
-            <button class="tab-btn" onclick="showTab('notifications')">🔔 Reminders</button>
-            <button class="tab-btn" onclick="showTab('stats')">📊 Stats</button>
+            <button class="tab-btn active" onclick="showTab('schedule')">Schedule</button>
+            <button class="tab-btn" onclick="showTab('homework')">Homework</button>
+            <button class="tab-btn" onclick="showTab('notifications')">Reminders</button>
+            <button class="tab-btn" onclick="showTab('stats')">Stats</button>
         </div>
         
-        <!-- Schedule Tab -->
         <div id="schedule" class="tab-content active">
+            <div class="schedule-form">
+                <h3 style="margin-bottom: 15px; color: #374151;">Customize Your Schedule</h3>
+                <form id="scheduleForm">
+                    <div class="schedule-grid">
+                        <div class="form-group">
+                            <label>Subject Name:</label>
+                            <input type="text" id="subjectName" required placeholder="e.g., Advanced Spanish">
+                        </div>
+                        <div class="form-group">
+                            <label>Period:</label>
+                            <select id="subjectPeriod" required>
+                                <option value="">Select Period</option>
+                                <option value="1">Period 1</option>
+                                <option value="2">Period 2</option>
+                                <option value="3">Period 3</option>
+                                <option value="4">Period 4</option>
+                                <option value="5">Period 5</option>
+                                <option value="6">Period 6</option>
+                                <option value="7">Period 7</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Room Number (optional):</label>
+                            <input type="text" id="subjectRoom" placeholder="e.g., A201">
+                        </div>
+                        <div class="form-group">
+                            <label>Teacher (optional):</label>
+                            <input type="text" id="subjectTeacher" placeholder="e.g., Ms. Johnson">
+                        </div>
+                        <div class="form-group">
+                            <button type="submit">Update Class</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
             <div class="schedule-container" id="scheduleContainer">
-                <!-- Schedule will be populated here -->
             </div>
         </div>
         
-        <!-- Homework Tab -->
         <div id="homework" class="tab-content">
             <div class="homework-form">
                 <h3 style="margin-bottom: 15px; color: #374151;">Add New Assignment</h3>
@@ -386,13 +420,6 @@
                             <label>Subject:</label>
                             <select id="homeworkSubject" required>
                                 <option value="">Select Subject</option>
-                                <option value="Spanish">Spanish</option>
-                                <option value="English">English</option>
-                                <option value="History">History</option>
-                                <option value="Math">Math</option>
-                                <option value="Chemistry">Chemistry</option>
-                                <option value="TA-Bio">TA-Bio</option>
-                                <option value="Dance">Dance</option>
                             </select>
                         </div>
                         <div class="form-group">
@@ -419,98 +446,100 @@
             <div class="homework-section">
                 <h3 style="margin-bottom: 15px; color: #374151;">My Assignments</h3>
                 <div class="homework-list" id="homeworkList">
-                    <!-- Homework will be populated here -->
                 </div>
             </div>
         </div>
         
-        <!-- Notifications Tab -->
         <div id="notifications" class="tab-content">
             <div class="notification-card">
-                <h3 style="margin-bottom: 15px; color: #374151;">🔔 Notification Settings</h3>
+                <h3 style="margin-bottom: 15px; color: #374151;">Notification Settings</h3>
                 <button id="enableNotifications">Enable Browser Notifications</button>
                 <p style="margin-top: 12px; color: #6b7280; font-size: 14px;">
                     Get reminded about:
                 </p>
                 <ul style="margin: 8px 0 0 20px; color: #6b7280; font-size: 14px;">
-                    <li>📚 Assignments due in 24 hours & 1 hour</li>
-                    <li>⏰ Classes starting in 10 minutes</li>
-                    <li>🚶‍♀️ Passing period reminders (5 min before class)</li>
-                    <li>🍕 Lunch time notifications</li>
+                    <li>Assignments due in 24 hours & 1 hour</li>
+                    <li>Classes starting in 10 minutes</li>
+                    <li>Passing period reminders (5 min before class)</li>
+                    <li>Lunch time notifications</li>
                 </ul>
             </div>
             
             <div class="notification-card">
-                <h3 style="margin-bottom: 15px; color: #374151;">📋 Upcoming Deadlines</h3>
+                <h3 style="margin-bottom: 15px; color: #374151;">Upcoming Deadlines</h3>
                 <div id="upcomingReminders">
-                    <!-- Reminders will be populated here -->
                 </div>
             </div>
         </div>
         
-        <!-- Stats Tab -->
         <div id="stats" class="tab-content">
-            <h3 style="margin-bottom: 20px; color: #374151;">📊 Your Academic Progress</h3>
+            <h3 style="margin-bottom: 20px; color: #374151;">Your Academic Progress</h3>
             <div class="stats-grid" id="statsGrid">
-                <!-- Stats will be populated here -->
             </div>
         </div>
     </div>
 
     <script>
-        // Your exact schedule data
         const scheduleData = {
             'Monday': [
-                { period: 1, subject: 'Spanish', time: '8:30-9:15' },
-                { period: 2, subject: 'English', time: '9:25-10:10' },
+                { period: 1, time: '8:30-9:15' },
+                { period: 2, time: '9:25-10:10' },
                 { type: 'break', name: 'Brunch', time: '10:10-10:15' },
-                { period: 3, subject: 'History', time: '10:25-11:10' },
-                { period: 4, subject: 'Math', time: '11:20-12:10' },
-                { period: 5, subject: 'Chemistry', time: '12:20-1:05' },
+                { period: 3, time: '10:25-11:10' },
+                { period: 4, time: '11:20-12:10' },
+                { period: 5, time: '12:20-1:05' },
                 { type: 'break', name: 'Lunch', time: '1:05-1:35' },
-                { period: 6, subject: 'TA-Bio', time: '1:45-2:30' },
-                { period: 7, subject: 'Dance', time: '2:40-3:25' }
+                { period: 6, time: '1:45-2:30' },
+                { period: 7, time: '2:40-3:25' }
             ],
             'Tuesday': [
-                { period: 1, subject: 'Spanish', time: '8:30-10:00' },
+                { period: 1, time: '8:30-10:00' },
                 { type: 'break', name: 'Brunch', time: '10:00-10:05' },
-                { period: 3, subject: 'History', time: '10:15-11:45' },
-                { period: 5, subject: 'Chemistry', time: '11:55-1:25' },
+                { period: 3, time: '10:15-11:45' },
+                { period: 5, time: '11:55-1:25' },
                 { type: 'break', name: 'Lunch', time: '1:25-1:55' },
-                { period: 7, subject: 'Dance', time: '2:05-3:35' }
+                { period: 7, time: '2:05-3:35' }
             ],
             'Wednesday': [
-                { period: 2, subject: 'English', time: '8:30-10:00' },
+                { period: 2, time: '8:30-10:00' },
                 { type: 'break', name: 'Brunch', time: '10:00-10:05' },
                 { type: 'special', name: 'Academy', time: '10:15-11:00' },
-                { period: 4, subject: 'Math', time: '11:10-12:40' },
+                { period: 4, time: '11:10-12:40' },
                 { type: 'break', name: 'Lunch', time: '12:40-1:10' },
-                { period: 6, subject: 'TA-Bio', time: '1:20-2:50' },
+                { period: 6, time: '1:20-2:50' },
                 { type: 'special', name: 'Staff Meeting', time: '3:00-4:00' }
             ],
             'Thursday': [
-                { period: 1, subject: 'Spanish', time: '8:30-10:00' },
+                { period: 1, time: '8:30-10:00' },
                 { type: 'break', name: 'Brunch', time: '10:00-10:05' },
-                { period: 3, subject: 'History', time: '10:15-11:45' },
-                { period: 5, subject: 'Chemistry', time: '11:55-1:25' },
+                { period: 3, time: '10:15-11:45' },
+                { period: 5, time: '11:55-1:25' },
                 { type: 'break', name: 'Lunch', time: '1:25-1:55' },
-                { period: 7, subject: 'Dance', time: '2:05-3:35' }
+                { period: 7, time: '2:05-3:35' }
             ],
             'Friday': [
-                { period: 2, subject: 'English', time: '8:30-10:00' },
+                { period: 2, time: '8:30-10:00' },
                 { type: 'break', name: 'Brunch', time: '10:00-10:05' },
                 { type: 'special', name: 'Academy', time: '10:15-11:00' },
-                { period: 4, subject: 'Math', time: '11:10-12:40' },
+                { period: 4, time: '11:10-12:40' },
                 { type: 'break', name: 'Lunch', time: '12:40-1:10' },
-                { period: 6, subject: 'TA-Bio', time: '1:20-2:50' }
+                { period: 6, time: '1:20-2:50' }
             ]
         };
         
-        // Data storage
+        let subjects = JSON.parse(localStorage.getItem('subjects') || JSON.stringify({
+            1: { name: 'Spanish', room: '', teacher: '' },
+            2: { name: 'English', room: '', teacher: '' },
+            3: { name: 'History', room: '', teacher: '' },
+            4: { name: 'Math', room: '', teacher: '' },
+            5: { name: 'Chemistry', room: '', teacher: '' },
+            6: { name: 'TA-Bio', room: '', teacher: '' },
+            7: { name: 'Dance', room: '', teacher: '' }
+        }));
+        
         let homework = JSON.parse(localStorage.getItem('homework') || '[]');
         let notificationsEnabled = false;
         
-        // Tab management
         function showTab(tabName) {
             document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
             document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
@@ -520,9 +549,24 @@
             
             if (tabName === 'stats') updateStats();
             if (tabName === 'notifications') updateReminders();
+            if (tabName === 'homework') updateHomeworkSubjects();
         }
         
-        // Render schedule
+        document.getElementById('scheduleForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const period = document.getElementById('subjectPeriod').value;
+            const name = document.getElementById('subjectName').value;
+            const room = document.getElementById('subjectRoom').value;
+            const teacher = document.getElementById('subjectTeacher').value;
+            
+            subjects[period] = { name, room, teacher };
+            localStorage.setItem('subjects', JSON.stringify(subjects));
+            renderSchedule();
+            updateHomeworkSubjects();
+            this.reset();
+        });
+        
         function renderSchedule() {
             const container = document.getElementById('scheduleContainer');
             const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
@@ -547,6 +591,7 @@
                         specialItem.innerHTML = `<strong>${item.name}</strong><br>${item.time}`;
                         dayColumn.appendChild(specialItem);
                     } else {
+                        const subject = subjects[item.period];
                         const periodItem = document.createElement('div');
                         periodItem.className = 'period-item';
                         periodItem.innerHTML = `
@@ -554,7 +599,13 @@
                                 ${item.period}
                                 <span class="period-time">${item.time}</span>
                             </div>
-                            <div class="period-subject">${item.subject}</div>
+                            <div class="period-subject">
+                                <div>
+                                    <strong>${subject.name}</strong>
+                                    ${subject.teacher ? '<br>' + subject.teacher : ''}
+                                </div>
+                                ${subject.room ? '<span class="room-number">' + subject.room + '</span>' : ''}
+                            </div>
                         `;
                         dayColumn.appendChild(periodItem);
                     }
@@ -564,7 +615,18 @@
             });
         }
         
-        // Homework management
+        function updateHomeworkSubjects() {
+            const select = document.getElementById('homeworkSubject');
+            select.innerHTML = '<option value="">Select Subject</option>';
+            
+            Object.values(subjects).forEach(subject => {
+                const option = document.createElement('option');
+                option.value = subject.name;
+                option.textContent = subject.name;
+                select.appendChild(option);
+            });
+        }
+        
         document.getElementById('homeworkForm').addEventListener('submit', function(e) {
             e.preventDefault();
             
@@ -617,7 +679,7 @@
                             ${hw.description ? '<br>' + hw.description : ''}
                         </div>
                     </div>
-                    <button class="delete-btn" onclick="deleteHomework(${hw.id})">✕</button>
+                    <button class="delete-btn" onclick="deleteHomework(${hw.id})">×</button>
                 `;
                 list.appendChild(item);
             });
@@ -638,23 +700,80 @@
             renderHomework();
         }
         
-        // Notification management
         document.getElementById('enableNotifications').addEventListener('click', function() {
             if ('Notification' in window) {
                 Notification.requestPermission().then(permission => {
                     if (permission === 'granted') {
                         notificationsEnabled = true;
-                        this.textContent = '✅ Notifications Enabled';
+                        this.textContent = 'Notifications Enabled';
                         this.disabled = true;
-                        new Notification('High School Planner', {
-                            body: 'You\'ll now get reminders about assignments AND class periods!',
-                            icon: '📚'
+                        new Notification('Piedmont High School - Planner', {
+                            body: 'You\'ll now get reminders about assignments AND class periods!'
                         });
                         startClassNotifications();
                     }
                 });
             }
         });
+        
+        function startClassNotifications() {
+            if (!notificationsEnabled) return;
+            
+            setInterval(checkUpcomingClasses, 60000);
+            checkUpcomingClasses();
+        }
+        
+        function checkUpcomingClasses() {
+            const now = new Date();
+            const currentDay = now.toLocaleDateString('en-US', { weekday: 'long' });
+            const currentTime = now.getHours() * 60 + now.getMinutes();
+            
+            if (!scheduleData[currentDay]) return;
+            
+            const todayClasses = scheduleData[currentDay];
+            
+            todayClasses.forEach(item => {
+                if (item.period) {
+                    const subject = subjects[item.period];
+                    const startTime = parseTime(item.time.split('-')[0]);
+                    const timeUntilClass = startTime - currentTime;
+                    
+                    if (timeUntilClass === 10) {
+                        new Notification('Class Starting Soon!', {
+                            body: `${subject.name} (Period ${item.period}) starts in 10 minutes!`
+                        });
+                    }
+                    
+                    if (timeUntilClass === 5) {
+                        new Notification('Passing Period!', {
+                            body: `Time to head to ${subject.name}! Class starts in 5 minutes.`
+                        });
+                    }
+                    
+                    if (timeUntilClass === 0) {
+                        new Notification('Class Time!', {
+                            body: `${subject.name} is starting now!`
+                        });
+                    }
+                }
+                
+                if (item.type === 'break' && item.name === 'Lunch') {
+                    const startTime = parseTime(item.time.split('-')[0]);
+                    const timeUntilBreak = startTime - currentTime;
+                    
+                    if (timeUntilBreak === 2) {
+                        new Notification('Lunch Time Soon!', {
+                            body: 'Lunch starts in 2 minutes - wrap up what you\'re doing!'
+                        });
+                    }
+                }
+            });
+        }
+        
+        function parseTime(timeStr) {
+            const [hours, minutes] = timeStr.split(':').map(Number);
+            return hours * 60 + minutes;
+        }
         
         function scheduleReminder(hw) {
             if (!notificationsEnabled) return;
@@ -663,13 +782,11 @@
             const now = new Date();
             const timeDiff = dueDate - now;
             
-            // Schedule notifications
             if (timeDiff > 24 * 60 * 60 * 1000) {
                 setTimeout(() => {
                     if (!hw.completed) {
-                        new Notification('📚 Assignment Due Tomorrow', {
-                            body: `${hw.title} is due tomorrow in ${hw.subject}!`,
-                            icon: '⚠️'
+                        new Notification('Assignment Due Tomorrow', {
+                            body: `${hw.title} is due tomorrow in ${hw.subject}!`
                         });
                     }
                 }, timeDiff - 24 * 60 * 60 * 1000);
@@ -678,9 +795,8 @@
             if (timeDiff > 60 * 60 * 1000) {
                 setTimeout(() => {
                     if (!hw.completed) {
-                        new Notification('🚨 Assignment Due Soon!', {
-                            body: `${hw.title} is due in 1 hour!`,
-                            icon: '🚨'
+                        new Notification('Urgent Assignment!', {
+                            body: `${hw.title} is due in 1 hour!`
                         });
                     }
                 }, timeDiff - 60 * 60 * 1000);
@@ -703,7 +819,7 @@
                 const dueDate = new Date(hw.due);
                 const daysUntil = Math.ceil((dueDate - new Date()) / (1000 * 60 * 60 * 24));
                 return `
-                    <div style="padding: 12px; background: white; border-radius: 8px; margin: 8px 0; border-left: 4px solid #667eea;">
+                    <div style="padding: 12px; background: white; border-radius: 4px; margin: 8px 0; border-left: 4px solid #7c3aed;">
                         <strong>${hw.title}</strong> - ${hw.subject}<br>
                         <small style="color: #6b7280;">Due in ${daysUntil} day${daysUntil === 1 ? '' : 's'}</small>
                     </div>
@@ -711,7 +827,6 @@
             }).join('');
         }
         
-        // Stats
         function updateStats() {
             const grid = document.getElementById('statsGrid');
             const totalHomework = homework.length;
@@ -744,21 +859,19 @@
             `;
         }
         
-        // Initialize
         function init() {
             renderSchedule();
             renderHomework();
             updateStats();
+            updateHomeworkSubjects();
             
-            // Set default due date to tomorrow
             const tomorrow = new Date();
             tomorrow.setDate(tomorrow.getDate() + 1);
             document.getElementById('homeworkDue').value = tomorrow.toISOString().split('T')[0];
             
-            // Check notification permission
             if ('Notification' in window && Notification.permission === 'granted') {
                 notificationsEnabled = true;
-                document.getElementById('enableNotifications').textContent = '✅ Notifications Enabled';
+                document.getElementById('enableNotifications').textContent = 'Notifications Enabled';
                 document.getElementById('enableNotifications').disabled = true;
                 startClassNotifications();
             }
@@ -766,9 +879,9 @@
         
         init();
         
-        // Auto-save every 30 seconds
         setInterval(() => {
             localStorage.setItem('homework', JSON.stringify(homework));
+            localStorage.setItem('subjects', JSON.stringify(subjects));
         }, 30000);
     </script>
 </body>
